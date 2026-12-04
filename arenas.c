@@ -75,3 +75,30 @@ void arenaDestroy(Arena* arena) {
         arena = next;
     }
 }
+
+BumpArena* arenaBumpCreate(size_t bytes){
+    BumpArena* a = malloc(sizeof(BumpArena));
+    if(!a) return NULL;
+    a->ptr = malloc(bytes);
+    if(!a->ptr) {
+        free(a);
+        return NULL;
+    }
+    a->cap = bytes;
+    a->len = 0;
+    return a;
+}
+
+void* arenaBumpAlloc(size_t bytes, BumpArena* arena){
+    if(!arena) return NULL;
+    if(bytes > (arena->cap - arena->len)) return NULL;
+    void* out = (char*)arena->ptr + arena->len;
+    arena->len += bytes;
+    return out;
+}
+
+void arenaBumpDestroy(BumpArena* arena) {
+    if(!arena) return;
+    if(arena->ptr) free(arena->ptr);
+    free(arena);
+}
