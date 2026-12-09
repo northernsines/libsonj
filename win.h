@@ -5,13 +5,14 @@
 #include "gfx2D.h"
 #include <X11/Xlib.h>
 
-//An X11 or XWayland window.
+//An abstract representation of a x11 window.
 typedef struct {
     Framebuffer framebuf;
     bool minimized;
     bool focused;
     Display *x_dpy;
     Window x_win;
+    XEvent x_event;
 }Win;
 
 Win* winCreate(size_t w, size_t h);
